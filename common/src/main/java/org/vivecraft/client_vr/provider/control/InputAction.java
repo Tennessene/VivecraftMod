@@ -2,8 +2,12 @@ package org.vivecraft.client_vr.provider.control;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import org.joml.Vector2f;
 import org.joml.Vector2fc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
+import org.lwjgl.sdl.SDLScancode;
 import org.vivecraft.Xplat;
 import org.vivecraft.client.VivecraftVRMod;
 import org.vivecraft.client_vr.ClientDataHolderVR;
@@ -197,11 +201,18 @@ public class InputAction {
     private void pressKey() {
         InputConstants.Key key = this.keyBinding.key;
 
+        if (this.keyBinding.getCategory() == KeyMapping.Category.DEBUG) {
+            if (this.keyBinding != Minecraft.getInstance().options.keyDebugModifier) {
+                // also press the debug modifier
+                MCVR.get().getInputAction(Minecraft.getInstance().options.keyDebugModifier).pressBinding();
+            }
+        }
+
         // need to simulate the modifier or the binding wouldn't be pressed
-        if (key.getValue() != -1 &&
+        if (key.getValue() != SDLScancode.SDL_SCANCODE_UNKNOWN &&
             (!VivecraftVRMod.INSTANCE.isSafeBinding(this.keyBinding) || Xplat.INSTANCE.hasKeyModifier(this.keyBinding)))
         {
-            if (key.getType() == InputConstants.Type.KEYSYM) {
+            if (key.getType() == InputConstants.Type.KEYBOARD) {
                 if (Xplat.INSTANCE.hasKeyModifier(this.keyBinding)) {
                     InputSimulator.pressModifier(Xplat.INSTANCE.getKeyModifierKey(this.keyBinding));
                 }
@@ -225,10 +236,17 @@ public class InputAction {
     public void unpressKey() {
         InputConstants.Key key = this.keyBinding.key;
 
+        if (this.keyBinding.getCategory() == KeyMapping.Category.DEBUG) {
+            if (this.keyBinding != Minecraft.getInstance().options.keyDebugModifier) {
+                // also unpress the debug modifier
+                MCVR.get().getInputAction(Minecraft.getInstance().options.keyDebugModifier).unpressBinding(2);
+            }
+        }
+
         if (key.getValue() != -1 &&
             (!VivecraftVRMod.INSTANCE.isSafeBinding(this.keyBinding) || Xplat.INSTANCE.hasKeyModifier(this.keyBinding)))
         {
-            if (key.getType() == InputConstants.Type.KEYSYM) {
+            if (key.getType() == InputConstants.Type.KEYBOARD) {
                 InputSimulator.releaseKey(key.getValue());
                 if (Xplat.INSTANCE.hasKeyModifier(this.keyBinding)) {
                     InputSimulator.releaseModifier(Xplat.INSTANCE.getKeyModifierKey(this.keyBinding));
