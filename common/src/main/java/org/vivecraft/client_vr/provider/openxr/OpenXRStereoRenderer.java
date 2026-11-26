@@ -1,8 +1,8 @@
 package org.vivecraft.client_vr.provider.openxr;
 
-import com.mojang.blaze3d.GpuFormat;
+import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import org.joml.Matrix4f;
 import org.joml.Vector2i;
 import org.joml.Vector2ic;
@@ -294,7 +294,7 @@ public class OpenXRStereoRenderer extends VRRenderer {
                 for (int i = 0; i < 2; i++) {
                     int eye = i;
                     ShaderHelper.renderFullscreenQuad(() -> "gamma correction", VRShaders.GAMMA_CORRECTION_PIPELINE,
-                        pass -> pass.bindTexture(VRShaders.BLIT_VR_COLOR_SAMPLER,
+                        pass -> pass.setUniform(VRShaders.BLIT_VR_COLOR_SAMPLER,
                             this.framebufferEye[eye].getColorTextureView(),
                             RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)),
                         this.gammaCorrected[eye].getColorTextureView());

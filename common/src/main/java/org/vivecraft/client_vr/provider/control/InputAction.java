@@ -10,6 +10,7 @@ import org.joml.Vector3fc;
 import org.lwjgl.sdl.SDLScancode;
 import org.vivecraft.Xplat;
 import org.vivecraft.client.VivecraftVRMod;
+import org.vivecraft.client_vr.provider.MCVR;
 import org.vivecraft.client_vr.ClientDataHolderVR;
 import org.vivecraft.client_vr.provider.InputSimulator;
 

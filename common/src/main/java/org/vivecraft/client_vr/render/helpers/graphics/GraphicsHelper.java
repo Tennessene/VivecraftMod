@@ -1,10 +1,10 @@
 package org.vivecraft.client_vr.render.helpers.graphics;
 
-import com.mojang.blaze3d.opengl.GlDevice;
+import com.mojang.renderpearl.backend.opengl.GlDevice;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
 import org.vivecraft.client_vr.render.helpers.graphics.opengl.OpenGLHelper;
 import org.vivecraft.client_vr.render.helpers.graphics.vulkan.VulkanHelper;
 import javax.annotation.Nullable;

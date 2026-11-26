@@ -6,7 +6,10 @@ import net.minecraft.client.Minecraft;
 import org.joml.Vector2i;
 import org.joml.Vector2ic;
 import org.lwjgl.PointerBuffer;
-import org.lwjgl.glfw.*;
+import org.lwjgl.opengl.GLX;
+import org.lwjgl.opengl.WGL;
+import org.lwjgl.sdl.SDLProperties;
+import org.lwjgl.sdl.SDLVideo;
 import org.lwjgl.opengl.GLX13;
 import org.lwjgl.openxr.*;
 import org.lwjgl.system.MemoryStack;
@@ -194,14 +197,21 @@ public interface DeviceCompat {
                     if (Platform.getOSType() == Platform.WINDOWS) {
                         XrGraphicsBindingOpenGLWin32KHR binding = XrGraphicsBindingOpenGLWin32KHR.calloc(stack);
                         binding.type$Default();
-                        binding.hDC(User32.GetDC(GLFWNativeWin32.glfwGetWin32Window(windowHandle)));
-                        binding.hGLRC(GLFWNativeWGL.glfwGetWGLContext(windowHandle));
+                        // 26.3 uses SDL3 windows: read the native handles from the window properties
+                        int props = SDLVideo.SDL_GetWindowProperties(windowHandle);
+                        long hwnd = SDLProperties.SDL_GetPointerProperty(props,
+                            SDLVideo.SDL_PROP_WINDOW_WIN32_HWND_POINTER, MemoryUtil.NULL);
+                        binding.hDC(User32.GetDC(hwnd));
+                        binding.hGLRC(WGL.wglGetCurrentContext(null));
                         yield binding.address();
                     } else if (Platform.getOSType() == Platform.LINUX) {
-                        if (GLFW.glfwGetPlatform() == GLFW.GLFW_PLATFORM_X11) {
-                            // X11
-                            long xDisplay = GLFWNativeX11.glfwGetX11Display();
-                            long glXWindowHandle = GLFWNativeGLX.glfwGetGLXWindow(windowHandle);
+                        if ("x11".equals(SDLVideo.SDL_GetCurrentVideoDriver())) {
+                            // X11, SDL renders GLX straight to the X window
+                            int props = SDLVideo.SDL_GetWindowProperties(windowHandle);
+                            long xDisplay = SDLProperties.SDL_GetPointerProperty(props,
+                                SDLVideo.SDL_PROP_WINDOW_X11_DISPLAY_POINTER, MemoryUtil.NULL);
+                            long glXWindowHandle = SDLProperties.SDL_GetNumberProperty(props,
+                                SDLVideo.SDL_PROP_WINDOW_X11_WINDOW_NUMBER, 0);
 
                             int fbXID = GLX13.glXQueryDrawable(xDisplay, glXWindowHandle, GLX13.GLX_FBCONFIG_ID);
                             PointerBuffer fbConfigBuf = Objects.requireNonNull(
@@ -217,7 +227,7 @@ public interface DeviceCompat {
                                     "No X11 visual identifier.").visualid());
                             binding.glxFBConfig(fbConfig);
                             binding.glxDrawable(glXWindowHandle);
-                            binding.glxContext(GLFWNativeGLX.glfwGetGLXContext(windowHandle));
+                            binding.glxContext(GLX.glXGetCurrentContext());
                             yield binding.address();
                         } else {
                             throw new RuntimeException("OpenGL OpenXR on Wayland is not supported.");
