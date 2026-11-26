@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): 26.3 class renames in mixin targets.
 package org.vivecraft.mixin.client_vr.blaze3d.vulkan;
 
 import com.mojang.renderpearl.backend.vulkan.VulkanDevice;

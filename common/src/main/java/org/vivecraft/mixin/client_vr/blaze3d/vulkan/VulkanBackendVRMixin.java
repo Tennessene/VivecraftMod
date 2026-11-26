@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): merged imports; applied 26.3 class renames to mixin targets.
 package org.vivecraft.mixin.client_vr.blaze3d.vulkan;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

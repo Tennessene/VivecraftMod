@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): render pass binds textures with setUniform (26.3 API); 26.3 class renames.
 package org.vivecraft.client_vr.provider.openxr;
 
 import com.mojang.renderpearl.api.GpuFormat;

@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): GPU backend reached through FrontendGpuDevice (26.3); 26.3 class renames.
 package org.vivecraft.client_vr.render.helpers.graphics.opengl;
 
 import com.mojang.renderpearl.backend.opengl.GlDevice;

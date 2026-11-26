@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): merged imports from the OpenXR and 26.3 branches; imports MCVR.
 package org.vivecraft.client_vr.provider.control;
 
 import com.mojang.blaze3d.platform.InputConstants;

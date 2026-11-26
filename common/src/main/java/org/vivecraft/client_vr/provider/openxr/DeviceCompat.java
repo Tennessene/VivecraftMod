@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): desktop OpenGL handoff reads native window/context handles from SDL3 and WGL/GLX instead of GLFW.
 package org.vivecraft.client_vr.provider.openxr;
 
 import com.mojang.blaze3d.platform.Window;

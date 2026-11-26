@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): left mouse button constant uses SDL (26.3 switched from GLFW to SDL3).
 package org.vivecraft.client_vr.provider;
 
 import com.mojang.blaze3d.platform.InputConstants;

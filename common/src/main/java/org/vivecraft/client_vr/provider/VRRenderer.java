@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): merged imports from the OpenXR and 26.3 branches.
 package org.vivecraft.client_vr.provider;
 
 import com.mojang.renderpearl.api.GpuFormat;

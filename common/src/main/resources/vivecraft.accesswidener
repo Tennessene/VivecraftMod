@@ -1,4 +1,5 @@
 accessWidener	v1	official
+# Modified for OpenCraft (2026-11-26): took the 26.3 entries where they conflicted, applied 26.3 class renames, objectInitCommandBuffer replaces textureInitCommandBuffer.
 
 # custom player model
 accessible class net/minecraft/client/model/geom/ModelPart$Polygon

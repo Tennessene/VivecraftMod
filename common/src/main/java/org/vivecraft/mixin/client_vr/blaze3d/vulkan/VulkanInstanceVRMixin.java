@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): kept the OpenXR apiVersion field with the 26.3 mixin target.
 package org.vivecraft.mixin.client_vr.blaze3d.vulkan;
 
 import com.google.common.collect.ImmutableSet;

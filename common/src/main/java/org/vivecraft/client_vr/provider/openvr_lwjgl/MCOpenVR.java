@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): kept the OpenXR branch version of the input handling that moved into MCVR.
 package org.vivecraft.client_vr.provider.openvr_lwjgl;
 
 import com.google.common.collect.ImmutableMap;

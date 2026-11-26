@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): uses objectInitCommandBuffer (renamed in 26.3); 26.3 class renames.
 package org.vivecraft.client_vr.render.helpers.graphics.vulkan;
 
 import com.mojang.renderpearl.backend.vulkan.VulkanUtils;

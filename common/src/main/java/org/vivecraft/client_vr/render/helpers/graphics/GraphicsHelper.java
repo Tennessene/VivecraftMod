@@ -1,3 +1,4 @@
+// Modified for OpenCraft (2026-11-26): merged imports from the OpenXR and 26.3 branches; applied 26.3 class renames.
 package org.vivecraft.client_vr.render.helpers.graphics;
 
 import com.mojang.renderpearl.backend.opengl.GlDevice;
